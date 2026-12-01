@@ -7,356 +7,240 @@
   <meta name="description" content="Full publication list of Mustafa Özger." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R4G8YKNL0K"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-R4G8YKNL0K');
   </script>
   <script>
-    (function(){
-      try{
+    (function () {
+      try {
         var t = localStorage.getItem('theme');
-        if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        if (!t) { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
         document.documentElement.setAttribute('data-theme', t);
-      }catch(e){}
+      } catch (e) { }
     })();
   </script>
-  <style>
-    :root{
-      --bg:#fbfaf6;
-      --surface:#fdfcf8;
-      --text:#1f1e1b;
-      --muted:#6b6864;
-      --rule:#e6e3dc;
-      --accent:#7a1e2a;
-      --accent-border:rgba(122,30,42,.25);
-      --mark:#fdf3a8;
-      --serif: "Source Serif 4", "Source Serif Pro", Charter, "Iowan Old Style", Georgia, serif;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --max: 820px;
-    }
-    [data-theme="dark"]{
-      --bg:#171613;
-      --surface:#1d1c18;
-      --text:#e6e2d8;
-      --muted:#97938a;
-      --rule:#2c2a25;
-      --accent:#d98a95;
-      --accent-border:rgba(217,138,149,.32);
-      --mark:#5a4a1a;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      font-family:var(--serif);
-      font-size:17px;
-      line-height:1.6;
-      color:var(--text);
-      background:var(--bg);
-      -webkit-font-smoothing:antialiased;
-      text-rendering:optimizeLegibility;
-      transition: background-color .2s ease, color .2s ease;
-    }
-    a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-border)}
-    a:hover{border-bottom-color:var(--accent)}
-
-    .topbar{
-      border-bottom:1px solid var(--rule);
-      background:var(--bg);
-      position:sticky;top:0;z-index:50;
-    }
-    .topbar-inner{
-      max-width:var(--max);margin:0 auto;padding:14px 28px;
-      display:flex;align-items:center;justify-content:space-between;gap:18px;
-      font-family:var(--sans);font-size:14px;
-    }
-    .brand{font-family:var(--serif);font-weight:600;font-size:16px;color:var(--text);border:none}
-    .nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-    .nav a{color:var(--muted);border:none;font-weight:500}
-    .nav a:hover{color:var(--accent)}
-
-    .theme-toggle{
-      display:inline-flex;align-items:center;justify-content:center;
-      width:30px;height:30px;border-radius:999px;
-      background:transparent;color:var(--muted);
-      border:1px solid var(--rule);cursor:pointer;
-      font:inherit;padding:0;
-      transition:color .2s ease,border-color .2s ease;
-    }
-    .theme-toggle:hover{color:var(--accent);border-color:var(--accent-border)}
-    .theme-toggle svg{width:15px;height:15px;display:block}
-    .theme-toggle .i-moon{display:none}
-    [data-theme="dark"] .theme-toggle .i-sun{display:none}
-    [data-theme="dark"] .theme-toggle .i-moon{display:block}
-
-    .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
-
-    header.page{padding:48px 0 20px}
-    h1{
-      font-family:var(--serif);font-weight:600;
-      font-size:2.1rem;line-height:1.1;letter-spacing:-.01em;
-      margin:0 0 8px;
-    }
-    header.page p{margin:0;color:var(--muted);font-size:1rem}
-
-    .tools{
-      display:flex;flex-wrap:wrap;gap:14px;align-items:center;
-      margin:22px 0 10px;
-      font-family:var(--sans);font-size:14px;
-    }
-    .search{
-      flex:1 1 260px;max-width:420px;
-      padding:9px 12px;font-size:14px;font-family:var(--sans);
-      background:var(--surface);color:var(--text);
-      border:1px solid var(--rule);border-radius:3px;
-      outline:none;
-    }
-    .search::placeholder{color:var(--muted)}
-    .search:focus{border-color:var(--accent)}
-    .count{color:var(--muted)}
-
-    h2{
-      font-family:var(--serif);font-weight:600;
-      font-size:1.25rem;letter-spacing:-.005em;
-      margin:40px 0 12px;
-      padding-bottom:6px;
-      border-bottom:1px solid var(--rule);
-    }
-
-    ol.pub-list{
-      list-style:none;margin:0;padding:0;counter-reset:pubc;
-    }
-    ol.pub-list li{
-      counter-increment:pubc;
-      position:relative;
-      padding:12px 0 12px 44px;
-      border-top:1px solid var(--rule);
-      font-size:.98rem;line-height:1.55;
-    }
-    ol.pub-list li:first-child{border-top:none}
-    ol.pub-list li::before{
-      content:counter(pubc) ".";
-      position:absolute;left:0;top:13px;
-      width:34px;text-align:right;
-      font-family:var(--sans);font-size:13px;font-weight:600;
-      color:var(--muted);
-    }
-    ol.pub-list li .title{font-weight:600}
-    ol.pub-list li em{font-style:italic}
-    ol.pub-list li .venue{color:var(--text)}
-    .award{
-      display:inline-block;margin-left:4px;
-      font-family:var(--sans);font-size:11.5px;font-weight:600;
-      color:var(--accent);
-      border:1px solid var(--accent-border);
-      padding:1px 6px;border-radius:2px;
-      vertical-align:1px;
-    }
-    mark{background:var(--mark);color:inherit;padding:0 1px}
-
-    footer{
-      border-top:1px solid var(--rule);
-      margin-top:56px;
-      padding:24px 0 40px;
-      font-family:var(--sans);font-size:13px;color:var(--muted);
-      display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
-    }
-    footer a{color:var(--muted);border:none}
-    footer a:hover{color:var(--accent)}
-
-    @media (max-width: 640px){
-      .topbar-inner,.wrap{padding-left:20px;padding-right:20px}
-      .nav{gap:12px;font-size:13px}
-      h1{font-size:1.7rem}
-    }
-  </style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="index.html">Mustafa Özger</a>
-    <nav class="nav">
-      <a href="index.html">Home</a>
-      <a href="#journal-articles">Journals</a>
-      <a href="#book-chapters">Books</a>
-      <a href="#conference-papers">Conferences</a>
-      <a href="assets/CV_Mustafa_Ozger.pdf" target="_blank" rel="noopener">CV</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <header class="page">
-    <h1>Publications</h1>
-    <p>Complete list of peer-reviewed work. Search by year, venue, keyword, or co-author.</p>
-    <div class="tools">
-      <input id="pubSearch" class="search" type="search" placeholder="Search publications…" />
-      <span class="count" id="pubCount"></span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Mustafa Özger</a>
+      <nav class="nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="index.html#research">Research</a>
+          <a class="active" href="publications.html">Publications</a>
+          <a href="assets/CV_Mustafa_Ozger.pdf">CV</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <section id="journal-articles">
-    <h2>Peer-reviewed journal articles</h2>
-    <ol class="pub-list">
-      <li><span class="title">Q. Wang, S. Zhang, M. Özger, and C. Cavdar,</span> <span class="venue">“Independent PPO-based robust and scalable three-dimensional configuration for green massive MIMO networks,” <em>IEEE Transactions on Green Communications and Networking</em>, Early Access, 2026.</span></li>
-      <li><span class="title">I. A. Meer, K.-L. Besser, M. Özger, D. Schupke, H. V. Poor, and C. Cavdar,</span> <span class="venue">“Hierarchical multi-agent DRL-based dynamic cluster reconfiguration for UAV mobility management,” <em>IEEE Transactions on Cognitive Communications and Networking</em>, vol. 12, pp. 4957–4971, 2025.</span></li>
-      <li><span class="title">S. S. S. G. Seeram, L. Feltrin, M. Özger, and C. Cavdar,</span> <span class="venue">“Digital twin-based optimization of service availability in LEO mega-constellations considering handover delays in Open RAN,” <em>International Journal of Satellite Communications and Networking</em>, vol. 0, pp. 1–19, 2025.</span></li>
-      <li><span class="title">O. T. Demir, M. Özger, F. Kara, W.-H. Lee, and E. Björnson,</span> <span class="venue">“Near-field SWIPT with gMIMO in the upper mid-band: opportunities, challenges, and the way forward,” <em>IEEE Wireless Communications</em>, Early Access, pp. 1–8, 2025.</span></li>
-      <li><span class="title">D. H. Kim, J.-H. Kim, M. Özger, E. Björnson, and W.-H. Lee,</span> <span class="venue">“Level test-inspired SNR estimation-based dataset clustering algorithms for learnability maximization in neural network design,” <em>IEEE Internet of Things Journal</em>, vol. 12, no. 23, pp. 50836–50851, 2025.</span></li>
-      <li><span class="title">S. S. S. G. Seeram, L. Feltrin, M. Özger, S. Zhang, and C. Cavdar,</span> <span class="venue">“Handover challenges in disaggregated Open RAN for LEO satellites: tradeoff between handover delay and onboard processing,” <em>Frontiers in Space Technologies</em>, vol. 6, p. 1580005, 2025.</span></li>
-      <li><span class="title">Y. Deng, S. Zhang, I. A. Meer, M. Özger, and C. Cavdar,</span> <span class="venue">“Joint trajectory and handover management for UAVs co-existing with terrestrial users: a multi-agent DRL approach,” <em>IEEE Transactions on Cognitive Communications and Networking</em>, vol. 12, pp. 1195–1210, 2025.</span></li>
-      <li><span class="title">L. Zhang, M. Özger, and W.-H. Lee,</span> <span class="venue">“A Hankelization-based neural network-assisted signal classification in integrated sensing and communication systems,” <em>IEEE Access</em>, vol. 13, pp. 94648–94657, 2025.</span></li>
-      <li><span class="title">S. Zhang, M. Özger, S. S. S. G. Seeram, I. Godor, L. Feltrin, A. Nordlow, J. Pfeifle, L. Toka, G. Biczok, D. A. Schupke, and C. Cavdar,</span> <span class="venue">“6G for connected sky: holistic adaptive combined airspace and non-terrestrial network architecture,” <em>IEEE Wireless Communications</em>, vol. 32, no. 5, pp. 204–211, 2025.</span></li>
-      <li><span class="title">C. Koca, M. Özger, O. Cetinkaya, and O. B. Akan,</span> <span class="venue">“Information-theoretic lifetime maximization for IoBNT-enabled sensing,” <em>IEEE Transactions on Molecular, Biological, and Multi-Scale Communications</em>, vol. 11, no. 3, pp. 462–466, 2025.</span></li>
-      <li><span class="title">W.-H. Lee, M. Özger, U. Challita, and T. Song,</span> <span class="venue">“Denoising-autoencoder-aided Euclidean distance matrix reconstruction for connectivity-based localization: a low-rank perspective,” <em>Applied Sciences</em>, vol. 15, no. 5, p. 2656, 2025.</span></li>
-      <li><span class="title">B. Mölleryd, M. Özger, M. Westring, A. Nordlöw, D. Schupke, U. Engström, C. Cavdar, M. Lindborg, and N. Sciammetta,</span> <span class="venue">“Regulatory and spectrum policy challenges for combined airspace and non-terrestrial networks,” <em>Telecommunications Policy</em>, vol. 49, no. 11, 2025.</span></li>
-      <li><span class="title">O. A. Topal, Z. Li, M. Özger, D. Schupke, E. Björnson, and C. Cavdar,</span> <span class="venue">“Millimeter-wave channel modeling and coverage analysis for indoor dense spaces,” <em>IEEE Transactions on Vehicular Technology</em>, vol. 74, no. 1, pp. 5–20, Jan. 2025.</span></li>
-      <li><span class="title">J.-H. Kim, M. Özger, and W.-H. Lee,</span> <span class="venue">“CR2Net: a neural network based classifier for Rician and Rayleigh channels via Hankelization,” <em>IEEE Wireless Communications Letters</em>, vol. 13, no. 5, pp. 1235–1239, 2024.</span></li>
-      <li><span class="title">J.-Y. Jeong, M. Özger, and W.-H. Lee,</span> <span class="venue">“Compressed sensing vs. auto-encoder: on the perspective of signal compression and restoration,” <em>IEEE Access</em>, vol. 12, pp. 41967–41979, 2024.</span></li>
-      <li><span class="title">J.-H. Kim, D.-H. Kim, M. Özger, and W.-H. Lee,</span> <span class="venue">“An NN-aided near-and-far-field classifier via channel Hankelization in XL-MIMO systems,” <em>IEEE Access</em>, vol. 12, pp. 41934–41941, 2024.</span></li>
-      <li><span class="title">I. A. Meer, M. Özger, D. Schupke, and C. Cavdar,</span> <span class="venue">“Mobility management for cellular-connected UAVs: model-based versus learning-based approaches for service availability,” <em>IEEE Transactions on Network and Service Management</em>, vol. 21, no. 2, pp. 2125–2139, 2024.</span></li>
-      <li><span class="title">K.-J. Cha, J.-B. Lee, M. Özger, and W.-H. Lee,</span> <span class="venue">“When wireless localization meets artificial intelligence: basics, challenges, synergies, and prospects,” <em>Applied Sciences</em>, vol. 13, no. 23, p. 12734, 2023.</span></li>
-      <li><span class="title">I. A. Meer, M. Özger, and C. Cavdar,</span> <span class="venue">“Cellular localizability of unmanned aerial vehicles,” <em>Vehicular Communications</em>, vol. 44, 2023.</span></li>
-      <li><span class="title">F. Salehi, M. Özger, and C. Cavdar,</span> <span class="venue">“Reliability and delay analysis of 3-dimensional networks with multi-connectivity: satellite, HAPs, and cellular communications,” <em>IEEE Transactions on Network and Service Management</em>, vol. 21, no. 1, pp. 437–450, 2023.</span></li>
-      <li><span class="title">V. Megas, S. Hoppe, M. Özger, D. Schupke, and C. Cavdar,</span> <span class="venue">“A combined topology formation and rate allocation algorithm for aeronautical ad hoc networks,” <em>IEEE Transactions on Mobile Computing</em>, vol. 23, no. 1, pp. 12–28, 2022.</span></li>
-      <li><span class="title">M. Özger, E. B. Pehlivanoglu, and O. B. Akan,</span> <span class="venue">“Energy-efficient transmission range and duration for cognitive radio sensor networks,” <em>IEEE Transactions on Cognitive Communications and Networking</em>, vol. 8, no. 2, pp. 907–918, Jun. 2022.</span></li>
-      <li><span class="title">W. Li, H. Faragardi, M. Özger, C. Cavdar, and B. Skubic,</span> <span class="venue">“Cost-aware service selection in a mobile edge marketplace,” <em>Computer Networks</em>, vol. 205, pp. 1–10, Aug. 2021.</span></li>
-      <li><span class="title">A. Baltaci, E. Dinc, M. Özger, A. Alabbasi, C. Cavdar, and D. Schupke,</span> <span class="venue">“A survey of wireless networks for future aerial communications (FACOM),” <em>IEEE Communications Surveys &amp; Tutorials</em>, vol. 23, no. 4, pp. 2833–2884, 2021.</span></li>
-      <li><span class="title">W.-H. Lee, M. Özger, U. Challita, and K. W. Sung,</span> <span class="venue">“Noise learning-based denoising autoencoder,” <em>IEEE Communications Letters</em>, vol. 25, no. 9, pp. 2983–2987, Sept. 2021.</span></li>
-      <li><span class="title">M. Tavana, M. Özger, A. Baltaci, B. Schleicher, D. Schupke, and C. Cavdar,</span> <span class="venue">“Wireless power transfer for aircraft IoT applications: system design and measurements,” <em>IEEE Internet of Things Journal</em>, vol. 8, no. 15, pp. 11834–11846, Aug. 2021.</span></li>
-      <li><span class="title">W.-H. Lee, M. Özger, and U. Challita,</span> <span class="venue">“Geometric sequential learning dynamics,” <em>IEEE Communications Letters</em>, vol. 25, no. 2, pp. 542–545, Feb. 2021.</span></li>
-      <li><span class="title">A. Azari, M. Özger, and C. Cavdar,</span> <span class="venue">“Risk-aware resource allocation for URLLC: challenges and strategies with machine learning,” <em>IEEE Communications Magazine</em>, vol. 57, no. 3, pp. 42–48, Mar. 2019.</span></li>
-      <li><span class="title">M. Vondra, M. Özger, D. Schupke, and C. Cavdar,</span> <span class="venue">“Integration of satellite and aerial communications for heterogeneous flying vehicles,” <em>IEEE Network</em>, vol. 32, no. 5, pp. 62–69, Sep. 2018.</span></li>
-      <li><span class="title">K. Cepni, M. Özger, and O. B. Akan,</span> <span class="venue">“Event estimation accuracy of social sensing with Facebook for social Internet of Vehicles,” <em>IEEE Internet of Things Journal</em>, vol. 5, no. 4, pp. 2449–2456, Aug. 2018.</span></li>
-      <li><span class="title">M. Özger, O. Cetinkaya, and O. B. Akan,</span> <span class="venue">“Energy harvesting cognitive radio networking for IoT-enabled smart grid,” <em>Mobile Networks and Applications</em>, vol. 23, no. 4, pp. 956–966, Aug. 2018.</span></li>
-      <li><span class="title">M. Özger, F. Alagoz, and O. B. Akan,</span> <span class="venue">“Clustering in multi-channel cognitive radio ad hoc and sensor networks,” <em>IEEE Communications Magazine</em>, vol. 56, no. 4, pp. 156–162, Apr. 2018.</span></li>
-      <li><span class="title">O. B. Akan, O. Cetinkaya, C. Koca, and M. Özger,</span> <span class="venue">“Internet of hybrid energy harvesting things,” <em>IEEE Internet of Things Journal</em>, vol. 5, no. 2, pp. 736–746, Apr. 2018.</span></li>
-      <li><span class="title">T. Long, M. Özger, and O. B. Akan,</span> <span class="venue">“Energy neutral Internet of Drones,” <em>IEEE Communications Magazine</em>, vol. 56, no. 1, pp. 22–28, Jan. 2018.</span></li>
-      <li><span class="title">M. Özger, E. Fadel, and O. B. Akan,</span> <span class="venue">“Event-to-sink spectrum-aware clustering in mobile cognitive radio sensor networks,” <em>IEEE Transactions on Mobile Computing</em>, vol. 15, no. 9, pp. 2221–2233, Sep. 2016.</span></li>
-      <li><span class="title">M. Özger and O. B. Akan,</span> <span class="venue">“On the utilization of spectrum opportunity in cognitive radio networks,” <em>IEEE Communications Letters</em>, vol. 20, no. 1, pp. 157–160, Jan. 2016.</span></li>
-      <li><span class="title">D. Kilinc, M. Özger, and O. B. Akan,</span> <span class="venue">“On the maximum coverage area of wireless networked control systems with maximum cost-efficiency under convergence constraint,” <em>IEEE Transactions on Automatic Control</em>, vol. 60, no. 7, pp. 1910–1914, Nov. 2014.</span></li>
-    </ol>
-  </section>
+  <main>
+    <section class="hero hero-slim">
+      <div class="container">
+        <p class="eyebrow"><a href="index.html">Mustafa Özger</a></p>
+        <h1>Publications</h1>
+        <p class="positions">87 peer-reviewed journal articles, conference papers, book chapters, and preprints, newest first. Also on <a href="https://scholar.google.com/citations?hl=en&user=sfnbK9cAAAAJ" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0001-8517-7996" target="_blank" rel="noopener">ORCID</a>.</p>
+        <div class="tools">
+          <input id="pubSearch" class="search" type="search" placeholder="Search by title, venue, year, or co-author" aria-label="Search publications" />
+          <div class="chips" role="group" aria-label="Filter by type"><button class="chip active" data-f="all">All <span>87</span></button><button class="chip" data-f="journal-articles">Journals <span>37</span></button><button class="chip" data-f="book-chapters">Book chapters <span>5</span></button><button class="chip" data-f="conference-papers">Conferences <span>44</span></button><button class="chip" data-f="preprints">Preprints <span>1</span></button></div>
+          <span class="count" id="pubCount"></span>
+        </div>
+      </div>
+    </section>
 
-  <section id="book-chapters">
-    <h2>Peer-reviewed book chapters</h2>
-    <ol class="pub-list">
-      <li><span class="title">O. Cetinkaya, M. Özger, and O. B. Akan,</span> <span class="venue">“Internet of energy harvesting cognitive radios,” pp. 125–150, in <em>Towards Cognitive IoT Networks</em>, Springer Nature, 2019.</span></li>
-      <li><span class="title">M. Özger, O. Cetinkaya, and O. B. Akan,</span> <span class="venue">“Energy harvesting cognitive radios in smart cities,” pp. 3–20, in <em>Transportation and Power Grid in Smart Cities: Communication Networks and Services</em>, John Wiley, 2018.</span></li>
-      <li><span class="title">K. Cepni, M. Özger, and O. B. Akan,</span> <span class="venue">“Vehicular social sensor networks,” in <em>Vehicular Social Networks</em>, CRC Press, 2017.</span></li>
-      <li><span class="title">M. Özger, E. B. Pehlivanoglu, and O. B. Akan,</span> <span class="venue">“Multimedia communication in cognitive radio sensor networks,” in <em>Wireless Multimedia Sensor Networks (WMSNs): Architectures, Protocols and Applications</em>, CRC Press, 2016.</span></li>
-      <li><span class="title">E. B. Pehlivanoglu, M. Özger, and O. B. Akan,</span> <span class="venue">“Sensing coverage and connectivity in cognitive radio sensor networks,” in <em>Cognitive Radio Sensor Networks: Applications, Architectures and Challenges</em>, IGI Global, 2014.</span></li>
-    </ol>
-  </section>
+    <section id="journal-articles" class="block pub-block">
+      <div class="container">
+        <h2>Peer-reviewed journal articles</h2>
+        <ol class="pubs">
+      <li id="J37"><span class="lbl">[J37]</span><div><div class="t">Independent PPO-based robust and scalable three-dimensional configuration for green massive MIMO networks</div><div class="a">Q. Wang, S. Zhang, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>IEEE Transactions on Green Communications and Networking</em>, vol. 10, pp. 2666–2679, 2026.</div></div></li>
+      <li id="J36"><span class="lbl">[J36]</span><div><div class="t">Hierarchical multi-agent DRL-based dynamic cluster reconfiguration for UAV mobility management</div><div class="a">I. A. Meer, K.-L. Besser, <strong>M. Özger</strong>, D. Schupke, H. V. Poor, and C. Cavdar</div><div class="v"><em>IEEE Transactions on Cognitive Communications and Networking</em>, vol. 12, pp. 4957–4971, 2026.</div></div></li>
+      <li id="J35"><span class="lbl">[J35]</span><div><div class="t">Joint trajectory and handover management for UAVs co-existing with terrestrial users: a multi-agent DRL approach</div><div class="a">Y. Deng, S. Zhang, I. A. Meer, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>IEEE Transactions on Cognitive Communications and Networking</em>, vol. 12, pp. 1195–1210, 2026.</div></div></li>
+      <li id="J34"><span class="lbl">[J34]</span><div><div class="t">Near-field SWIPT with gMIMO in the upper mid-band: opportunities, challenges, and the way forward</div><div class="a">O. T. Demir, <strong>M. Özger</strong>, F. Kara, W.-H. Lee, and E. Björnson</div><div class="v"><em>IEEE Wireless Communications</em>, vol. 33, no. 4, pp. 215–222, Aug. 2026.</div></div></li>
+      <li id="J33"><span class="lbl">[J33]</span><div><div class="t">Digital twin-based optimization of service availability in LEO mega-constellations considering handover delays in Open RAN</div><div class="a">S. S. S. G. Seeram, L. Feltrin, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>International Journal of Satellite Communications and Networking</em>, vol. 0, pp. 1–19, 2025.</div></div></li>
+      <li id="J32"><span class="lbl">[J32]</span><div><div class="t">Level test-inspired SNR estimation-based dataset clustering algorithms for learnability maximization in neural network design</div><div class="a">D. H. Kim, J.-H. Kim, <strong>M. Özger</strong>, E. Björnson, and W.-H. Lee</div><div class="v"><em>IEEE Internet of Things Journal</em>, vol. 12, no. 23, pp. 50836–50851, 2025.</div></div></li>
+      <li id="J31"><span class="lbl">[J31]</span><div><div class="t">Handover challenges in disaggregated Open RAN for LEO satellites: tradeoff between handover delay and onboard processing</div><div class="a">S. S. S. G. Seeram, L. Feltrin, <strong>M. Özger</strong>, S. Zhang, and C. Cavdar</div><div class="v"><em>Frontiers in Space Technologies</em>, vol. 6, p. 1580005, 2025.</div></div></li>
+      <li id="J30"><span class="lbl">[J30]</span><div><div class="t">A Hankelization-based neural network-assisted signal classification in integrated sensing and communication systems</div><div class="a">L. Zhang, <strong>M. Özger</strong>, and W.-H. Lee</div><div class="v"><em>IEEE Access</em>, vol. 13, pp. 94648–94657, 2025.</div></div></li>
+      <li id="J29"><span class="lbl">[J29]</span><div><div class="t">6G for connected sky: holistic adaptive combined airspace and non-terrestrial network architecture</div><div class="a">S. Zhang, <strong>M. Özger</strong>, S. S. S. G. Seeram, I. Godor, L. Feltrin, A. Nordlow, J. Pfeifle, L. Toka, G. Biczok, D. A. Schupke, and C. Cavdar</div><div class="v"><em>IEEE Wireless Communications</em>, vol. 32, no. 5, pp. 204–211, 2025.</div></div></li>
+      <li id="J28"><span class="lbl">[J28]</span><div><div class="t">Information-theoretic lifetime maximization for IoBNT-enabled sensing</div><div class="a">C. Koca, <strong>M. Özger</strong>, O. Cetinkaya, and O. B. Akan</div><div class="v"><em>IEEE Transactions on Molecular, Biological, and Multi-Scale Communications</em>, vol. 11, no. 3, pp. 462–466, 2025.</div></div></li>
+      <li id="J27"><span class="lbl">[J27]</span><div><div class="t">Denoising-autoencoder-aided Euclidean distance matrix reconstruction for connectivity-based localization: a low-rank perspective</div><div class="a">W.-H. Lee, <strong>M. Özger</strong>, U. Challita, and T. Song</div><div class="v"><em>Applied Sciences</em>, vol. 15, no. 5, p. 2656, 2025.</div></div></li>
+      <li id="J26"><span class="lbl">[J26]</span><div><div class="t">Regulatory and spectrum policy challenges for combined airspace and non-terrestrial networks</div><div class="a">B. Mölleryd, <strong>M. Özger</strong>, M. Westring, A. Nordlöw, D. Schupke, U. Engström, C. Cavdar, M. Lindborg, and N. Sciammetta</div><div class="v"><em>Telecommunications Policy</em>, vol. 49, no. 11, 2025.</div></div></li>
+      <li id="J25"><span class="lbl">[J25]</span><div><div class="t">Millimeter-wave channel modeling and coverage analysis for indoor dense spaces</div><div class="a">O. A. Topal, Z. Li, <strong>M. Özger</strong>, D. Schupke, E. Björnson, and C. Cavdar</div><div class="v"><em>IEEE Transactions on Vehicular Technology</em>, vol. 74, no. 1, pp. 5–20, Jan. 2025.</div></div></li>
+      <li id="J24"><span class="lbl">[J24]</span><div><div class="t">CR2Net: a neural network based classifier for Rician and Rayleigh channels via Hankelization</div><div class="a">J.-H. Kim, <strong>M. Özger</strong>, and W.-H. Lee</div><div class="v"><em>IEEE Wireless Communications Letters</em>, vol. 13, no. 5, pp. 1235–1239, 2024.</div></div></li>
+      <li id="J23"><span class="lbl">[J23]</span><div><div class="t">Compressed sensing vs. auto-encoder: on the perspective of signal compression and restoration</div><div class="a">J.-Y. Jeong, <strong>M. Özger</strong>, and W.-H. Lee</div><div class="v"><em>IEEE Access</em>, vol. 12, pp. 41967–41979, 2024.</div></div></li>
+      <li id="J22"><span class="lbl">[J22]</span><div><div class="t">An NN-aided near-and-far-field classifier via channel Hankelization in XL-MIMO systems</div><div class="a">J.-H. Kim, D.-H. Kim, <strong>M. Özger</strong>, and W.-H. Lee</div><div class="v"><em>IEEE Access</em>, vol. 12, pp. 41934–41941, 2024.</div></div></li>
+      <li id="J21"><span class="lbl">[J21]</span><div><div class="t">Mobility management for cellular-connected UAVs: model-based versus learning-based approaches for service availability</div><div class="a">I. A. Meer, <strong>M. Özger</strong>, D. Schupke, and C. Cavdar</div><div class="v"><em>IEEE Transactions on Network and Service Management</em>, vol. 21, no. 2, pp. 2125–2139, 2024.</div></div></li>
+      <li id="J20"><span class="lbl">[J20]</span><div><div class="t">When wireless localization meets artificial intelligence: basics, challenges, synergies, and prospects</div><div class="a">K.-J. Cha, J.-B. Lee, <strong>M. Özger</strong>, and W.-H. Lee</div><div class="v"><em>Applied Sciences</em>, vol. 13, no. 23, p. 12734, 2023.</div></div></li>
+      <li id="J19"><span class="lbl">[J19]</span><div><div class="t">Cellular localizability of unmanned aerial vehicles</div><div class="a">I. A. Meer, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>Vehicular Communications</em>, vol. 44, 2023.</div></div></li>
+      <li id="J18"><span class="lbl">[J18]</span><div><div class="t">Reliability and delay analysis of 3-dimensional networks with multi-connectivity: satellite, HAPs, and cellular communications</div><div class="a">F. Salehi, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>IEEE Transactions on Network and Service Management</em>, vol. 21, no. 1, pp. 437–450, 2023.</div></div></li>
+      <li id="J17"><span class="lbl">[J17]</span><div><div class="t">A combined topology formation and rate allocation algorithm for aeronautical ad hoc networks</div><div class="a">V. Megas, S. Hoppe, <strong>M. Özger</strong>, D. Schupke, and C. Cavdar</div><div class="v"><em>IEEE Transactions on Mobile Computing</em>, vol. 23, no. 1, pp. 12–28, 2022.</div></div></li>
+      <li id="J16"><span class="lbl">[J16]</span><div><div class="t">Energy-efficient transmission range and duration for cognitive radio sensor networks</div><div class="a"><strong>M. Özger</strong>, E. B. Pehlivanoglu, and O. B. Akan</div><div class="v"><em>IEEE Transactions on Cognitive Communications and Networking</em>, vol. 8, no. 2, pp. 907–918, Jun. 2022.</div></div></li>
+      <li id="J15"><span class="lbl">[J15]</span><div><div class="t">Cost-aware service selection in a mobile edge marketplace</div><div class="a">W. Li, H. Faragardi, <strong>M. Özger</strong>, C. Cavdar, and B. Skubic</div><div class="v"><em>Computer Networks</em>, vol. 205, pp. 1–10, Aug. 2021.</div></div></li>
+      <li id="J14"><span class="lbl">[J14]</span><div><div class="t">A survey of wireless networks for future aerial communications (FACOM)</div><div class="a">A. Baltaci, E. Dinc, <strong>M. Özger</strong>, A. Alabbasi, C. Cavdar, and D. Schupke</div><div class="v"><em>IEEE Communications Surveys &amp; Tutorials</em>, vol. 23, no. 4, pp. 2833–2884, 2021.</div></div></li>
+      <li id="J13"><span class="lbl">[J13]</span><div><div class="t">Noise learning-based denoising autoencoder</div><div class="a">W.-H. Lee, <strong>M. Özger</strong>, U. Challita, and K. W. Sung</div><div class="v"><em>IEEE Communications Letters</em>, vol. 25, no. 9, pp. 2983–2987, Sept. 2021.</div></div></li>
+      <li id="J12"><span class="lbl">[J12]</span><div><div class="t">Wireless power transfer for aircraft IoT applications: system design and measurements</div><div class="a">M. Tavana, <strong>M. Özger</strong>, A. Baltaci, B. Schleicher, D. Schupke, and C. Cavdar</div><div class="v"><em>IEEE Internet of Things Journal</em>, vol. 8, no. 15, pp. 11834–11846, Aug. 2021.</div></div></li>
+      <li id="J11"><span class="lbl">[J11]</span><div><div class="t">Geometric sequential learning dynamics</div><div class="a">W.-H. Lee, <strong>M. Özger</strong>, and U. Challita</div><div class="v"><em>IEEE Communications Letters</em>, vol. 25, no. 2, pp. 542–545, Feb. 2021.</div></div></li>
+      <li id="J10"><span class="lbl">[J10]</span><div><div class="t">Risk-aware resource allocation for URLLC: challenges and strategies with machine learning</div><div class="a">A. Azari, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>IEEE Communications Magazine</em>, vol. 57, no. 3, pp. 42–48, Mar. 2019.</div></div></li>
+      <li id="J9"><span class="lbl">[J9]</span><div><div class="t">Integration of satellite and aerial communications for heterogeneous flying vehicles</div><div class="a">M. Vondra, <strong>M. Özger</strong>, D. Schupke, and C. Cavdar</div><div class="v"><em>IEEE Network</em>, vol. 32, no. 5, pp. 62–69, Sep. 2018.</div></div></li>
+      <li id="J8"><span class="lbl">[J8]</span><div><div class="t">Event estimation accuracy of social sensing with Facebook for social Internet of Vehicles</div><div class="a">K. Cepni, <strong>M. Özger</strong>, and O. B. Akan</div><div class="v"><em>IEEE Internet of Things Journal</em>, vol. 5, no. 4, pp. 2449–2456, Aug. 2018.</div></div></li>
+      <li id="J7"><span class="lbl">[J7]</span><div><div class="t">Energy harvesting cognitive radio networking for IoT-enabled smart grid</div><div class="a"><strong>M. Özger</strong>, O. Cetinkaya, and O. B. Akan</div><div class="v"><em>Mobile Networks and Applications</em>, vol. 23, no. 4, pp. 956–966, Aug. 2018.</div></div></li>
+      <li id="J6"><span class="lbl">[J6]</span><div><div class="t">Clustering in multi-channel cognitive radio ad hoc and sensor networks</div><div class="a"><strong>M. Özger</strong>, F. Alagoz, and O. B. Akan</div><div class="v"><em>IEEE Communications Magazine</em>, vol. 56, no. 4, pp. 156–162, Apr. 2018.</div></div></li>
+      <li id="J5"><span class="lbl">[J5]</span><div><div class="t">Internet of hybrid energy harvesting things</div><div class="a">O. B. Akan, O. Cetinkaya, C. Koca, and <strong>M. Özger</strong></div><div class="v"><em>IEEE Internet of Things Journal</em>, vol. 5, no. 2, pp. 736–746, Apr. 2018.</div></div></li>
+      <li id="J4"><span class="lbl">[J4]</span><div><div class="t">Energy neutral Internet of Drones</div><div class="a">T. Long, <strong>M. Özger</strong>, and O. B. Akan</div><div class="v"><em>IEEE Communications Magazine</em>, vol. 56, no. 1, pp. 22–28, Jan. 2018.</div></div></li>
+      <li id="J3"><span class="lbl">[J3]</span><div><div class="t">Event-to-sink spectrum-aware clustering in mobile cognitive radio sensor networks</div><div class="a"><strong>M. Özger</strong>, E. Fadel, and O. B. Akan</div><div class="v"><em>IEEE Transactions on Mobile Computing</em>, vol. 15, no. 9, pp. 2221–2233, Sep. 2016.</div></div></li>
+      <li id="J2"><span class="lbl">[J2]</span><div><div class="t">On the utilization of spectrum opportunity in cognitive radio networks</div><div class="a"><strong>M. Özger</strong> and O. B. Akan</div><div class="v"><em>IEEE Communications Letters</em>, vol. 20, no. 1, pp. 157–160, Jan. 2016.</div></div></li>
+      <li id="J1"><span class="lbl">[J1]</span><div><div class="t">On the maximum coverage area of wireless networked control systems with maximum cost-efficiency under convergence constraint</div><div class="a">D. Kilinc, <strong>M. Özger</strong>, and O. B. Akan</div><div class="v"><em>IEEE Transactions on Automatic Control</em>, vol. 60, no. 7, pp. 1910–1914, Nov. 2014.</div></div></li>
+        </ol>
+      </div>
+    </section>
 
-  <section id="conference-papers">
-    <h2>Peer-reviewed conference papers</h2>
-    <ol class="pub-list">
-      <li><span class="title">I. A. Meer, A. Baltaci, M. Özger, D. Schupke, and C. Cavdar,</span> <span class="venue">“Multi-connectivity for UAVs: a measurement study of integrating cellular, aerial mesh, and LEO satellite links,” <em>IEEE EuCNC</em>, 2026, pp. 1–6.</span></li>
-      <li><span class="title">L. Pelz, A. J. Awan, and M. Özger,</span> <span class="venue">“A neuromorphic approach to LDPC decoding with spiking belief propagation,” <em>IEEE EuCNC</em>, 2026, pp. 1–6.</span></li>
-      <li><span class="title">Q. Wang, K. Li, O. A. Topal, O. T. Demir, M. Özger, and C. Cavdar,</span> <span class="venue">“Energy saving for cell-free massive MIMO networks: a multi-agent deep reinforcement learning approach,” <em>IEEE ICC</em>, 2026, pp. 1–6.</span></li>
-      <li><span class="title">J. Liu, I. A. Meer, C. Cavdar, and M. Özger,</span> <span class="venue">“Incremental learning-based open-set classification of unknown UAVs via RF signal semantics,” <em>IEEE ICC</em>, 2026, pp. 1–6.</span></li>
-      <li><span class="title">S. S. S. G. Seeram, M. Özger, and C. Cavdar,</span> <span class="venue">“In-orbit processing and Doppler-adaptive waveforms in O-RAN-enabled LEO networks: how much can we gain?,” <em>IEEE Asilomar</em>, 2025, pp. 1–5.</span></li>
-      <li><span class="title">I. A. Meer, B. Hörmann, M. Özger, F. Geyer, A. Viseras, D. Schupke, and C. Cavdar,</span> <span class="venue">“Explainable AI for UAV mobility management: a deep Q-network approach for handover minimization,” <em>IEEE PIMRC</em>, 2025.</span></li>
-      <li><span class="title">S. T. Islam, M. Ganjalizadeh, H. S. Ghadikolaei, and M. Özger,</span> <span class="venue">“Enhancing URLLC availability in multi-connectivity scenarios using deep reinforcement learning,” <em>IEEE EuCNC</em>, 2025.</span></li>
-      <li><span class="title">A. Manzoor, M. Özger, and C. Cavdar,</span> <span class="venue">“Risk-aware backup path allocation in O-RAN based integrated terrestrial and non-terrestrial networks,” <em>IEEE DRCN</em>, 2025.</span></li>
-      <li><span class="title">F. Giarre, I. A. Meer, M. Masoudi, M. Özger, and C. Cavdar,</span> <span class="venue">“Hierarchical multi-agent DRL for soft handovers between edge clouds in Open RAN,” <em>IEEE ICMLCN</em>, 2025.</span></li>
-      <li><span class="title">F. Zhou, P. Wang, M. Özger, and C. Cavdar,</span> <span class="venue">“Blind detection of drones using OFDM-based Zadoff-Chu sequences with field tests,” <em>IEEE ICC</em>, 2025.</span></li>
-      <li><span class="title">S. S. S. G. Seeram, L. Feltrin, M. Özger, S. Zhang, and C. Cavdar,</span> <span class="venue">“Handover delay minimization in non-terrestrial networks: impact of Open RAN functional splits,” <em>IEEE ASMS/SPSC</em>, Sitges, Spain, 2025, pp. 1–8.<span class="award">Best Paper</span></span></li>
-      <li><span class="title">A. Manzoor, M. Özger, and C. Cavdar,</span> <span class="venue">“Optimizing UAV deployment for enhanced cellular network capacity: a joint optimization approach,” <em>IEEE ICCSPA</em>, Istanbul, Türkiye, 2024, pp. 1–6.</span></li>
-      <li><span class="title">A. Manzoor, M. Özger, D. Schupke, and C. Cavdar,</span> <span class="venue">“Combined airspace and non-terrestrial 6G networks for advanced air mobility,” <em>IEEE DRCN</em>, Montreal, QC, Canada, 2024, pp. 1–7.</span></li>
-      <li><span class="title">S. S. S. G. Seeram, L. Feltrin, M. Özger, S. Zhang, and C. Cavdar,</span> <span class="venue">“Feasibility study of function splits in RAN architectures with LEO satellites,” <em>IEEE EuCNC &amp; 6G Summit</em>, Antwerp, Belgium, 2024, pp. 1–6.</span></li>
-      <li><span class="title">I. A. Meer, K.-L. Besser, M. Özger, H. V. Poor, and C. Cavdar,</span> <span class="venue">“Learning-based dynamic cluster reconfiguration for UAV mobility management with 3D beamforming,” <em>IEEE ICMLCN</em>, Stockholm, Sweden, 2024, pp. 1–6.</span></li>
-      <li><span class="title">J. Chen, M. Özger, and C. Cavdar,</span> <span class="venue">“Nash soft actor-critic LEO satellite handover management algorithm for flying vehicles,” <em>IEEE ICMLCN</em>, Stockholm, Sweden, 2024, pp. 1–6.</span></li>
-      <li><span class="title">Y. Deng, I. A. Meer, S. Zhang, M. Özger, and C. Cavdar,</span> <span class="venue">“D3QN-based trajectory and handover management for UAVs co-existing with terrestrial users,” <em>IEEE WiOpt</em>, Singapore, 2023, pp. 1–8.</span></li>
-      <li><span class="title">S. S. S. G. Seeram, S. Zhang, M. Özger, A. Grabs, J. Holis, and C. Cavdar,</span> <span class="venue">“Aerial base stations: practical considerations for power consumption and service time,” <em>IEEE GLOBECOM</em>, Kuala Lumpur, Malaysia, 2023, pp. 1–6.</span></li>
-      <li><span class="title">K. Hao, J. M. Cortes, and M. Özger,</span> <span class="venue">“Counterfactual and causal analysis for AI-based modulation and coding scheme selection,” <em>IEEE GLOBECOM Workshops</em>, Kuala Lumpur, Malaysia, 2023, pp. 1–6.</span></li>
-      <li><span class="title">I. A. Meer, K.-L. Besser, M. Özger, H. V. Poor, and C. Cavdar,</span> <span class="venue">“Reinforcement learning-based power allocation for UAVs with varying reliability requirements,” <em>IEEE Asilomar</em>, Pacific Grove, CA, USA, 2023, pp. 724–728.</span></li>
-      <li><span class="title">S. Cheng, O. A. Topal, M. Özger, C. Cavdar, L. Liu, and O. Edfors,</span> <span class="venue">“mmWave massive MIMO processing in demanding environments — an aircraft cabin deployment study,” <em>IEEE Asilomar</em>, Pacific Grove, CA, USA, 2023, pp. 1631–1635.</span></li>
-      <li><span class="title">G. N. Sharma, M. Ganjalizadeh, D. Patel, and M. Özger,</span> <span class="venue">“Dynamic spatial diversity via reinforcement learning for ultra-reliable low-latency communications,” <em>European Wireless</em>, Rome, Italy, 2023, pp. 284–289.</span></li>
-      <li><span class="title">O. Cetinkaya, M. Özger, and D. De Roure,</span> <span class="venue">“Coverage performance of UAV-powered sensors for energy-neutral networks with recharging stations,” <em>IEEE ICC</em>, Rome, Italy, 2023, pp. 2902–2908.</span></li>
-      <li><span class="title">S. Cheng, O. A. Topal, M. Özger, C. Cavdar, L. Liu, and O. Edfors,</span> <span class="venue">“A hardware-in-the-loop simulator for mmWave massive MIMO using PYNQ framework,” <em>IEEE MWSCAS</em>, Tempe, AZ, USA, 2023, pp. 698–702.</span></li>
-      <li><span class="title">M. Özger et al.,</span> <span class="venue">“6G for connected sky: a vision for integrating terrestrial and non-terrestrial networks,” <em>EuCNC/6G Summit</em>, Gothenburg, Sweden, 2023, pp. 711–716.</span></li>
-      <li><span class="title">F. Salehi, M. Özger, N. Neda, and C. Cavdar,</span> <span class="venue">“Ultra-reliable low-latency communication for aerial vehicles via multi-connectivity,” <em>EuCNC/6G Summit</em>, Grenoble, France, 2022, pp. 166–171.</span></li>
-      <li><span class="title">A. Bolakhrif, M. Özger, D. Sandberg, and C. Cavdar,</span> <span class="venue">“AI-assisted network traffic prediction without warm-up periods,” <em>IEEE VTC-Spring</em>, Helsinki, Finland, 2022, pp. 1–6.</span></li>
-      <li><span class="title">I. A. Meer, W.-H. Lee, M. Özger, C. Cavdar, and K. W. Sung,</span> <span class="venue">“Low-latency MAC design for pairwise random networks,” <em>IEEE VTC-Spring</em>, Helsinki, Finland, 2022, pp. 1–6.</span></li>
-      <li><span class="title">O. A. Topal, M. Özger, D. Schupke, E. Björnson, and C. Cavdar,</span> <span class="venue">“mmWave communications for indoor dense spaces: ray-tracing based channel characterization and performance comparison,” <em>IEEE ICC</em>, Seoul, Korea, 2022, pp. 516–521.</span></li>
-      <li><span class="title">D. Brunello, I. Johansson S., M. Özger, and C. Cavdar,</span> <span class="venue">“Low-latency low-loss scalable throughput in 5G networks,” <em>IEEE VTC-Spring</em>, Helsinki, Finland, 2021, pp. 1–7.</span></li>
-      <li><span class="title">M. Tavana, M. Özger, A. Baltaci, B. Schleicher, J. Tepper, S. Duhovnikov, D. Schupke, and C. Cavdar,</span> <span class="venue">“Wireless power transfer system design for low-rate in-cabin applications,” <em>IEEE ICCE</em>, 2021, pp. 235–240.</span></li>
-      <li><span class="title">J. Tepper, A. Baltaci, B. Schleicher, A. Drexler, S. Duhovnikov, M. Tavana, M. Özger, C. Cavdar, and D. Schupke,</span> <span class="venue">“Evaluation of RF wireless power transfer for low-power aircraft sensors,” <em>AIAA/IEEE DASC</em>, San Antonio, TX, USA, 2020, pp. 1–6.</span></li>
-      <li><span class="title">A. Azari, F. Ghavimi, M. Özger, R. Jäntti, and C. Cavdar,</span> <span class="venue">“Machine learning assisted handover and resource management for cellular connected drones,” <em>IEEE VTC-Spring</em>, Antwerp, Belgium, 2020, pp. 1–7.</span></li>
-      <li><span class="title">D. Tomic, S. Hofmann, M. Özger, D. Schupke, and C. Cavdar,</span> <span class="venue">“Quality of service aware traffic management for aircraft communications,” <em>IEEE VTC-Spring</em>, Antwerp, Belgium, 2020, pp. 1–6.</span></li>
-      <li><span class="title">A. Meer, M. Özger, and C. Cavdar,</span> <span class="venue">“On the localization of unmanned aerial vehicles with cellular networks,” <em>IEEE WCNC</em>, Seoul, Korea, 2020, pp. 1–6.</span></li>
-      <li><span class="title">P. Wang, M. Özger, C. Cavdar, and M. Petrova,</span> <span class="venue">“Beyond visual line of sight piloting of UAVs using millimeter-wave cellular networks,” <em>IEEE PIMRC</em>, Istanbul, Turkey, 2019, pp. 1–6.</span></li>
-      <li><span class="title">I. A. Meer, M. Özger, M. Lundmark, K. W. Sung, and C. Cavdar,</span> <span class="venue">“Ground based sense and avoid system for air traffic management,” <em>IEEE PIMRC</em>, Istanbul, Turkey, 2019, pp. 1–6.</span></li>
-      <li><span class="title">S. Hofmann, V. Megas, M. Özger, D. Schupke, F. H. P. Fitzek, and C. Cavdar,</span> <span class="venue">“Combined optimal topology formation and rate allocation for aircraft-to-aircraft communications,” <em>IEEE ICC</em>, Shanghai, China, 2019, pp. 1–6.</span></li>
-      <li><span class="title">M. Özger, M. Vondra, and C. Cavdar,</span> <span class="venue">“Towards beyond visual line of sight piloting of UAVs with ultra-reliable low-latency communication,” <em>IEEE GLOBECOM</em>, Abu Dhabi, United Arab Emirates, 2018, pp. 1–6.</span></li>
-      <li><span class="title">E. B. Pehlivanoglu, M. Özger, O. Cetinkaya, and O. B. Akan,</span> <span class="venue">“Harvesting-throughput trade-off for wireless-powered smart grid IoT applications: an experimental study,” <em>IEEE ICC</em>, Kansas City, MO, USA, 2018, pp. 1–6.</span></li>
-      <li><span class="title">E. Dinc, M. Özger, A. F. Ates, I. Delibalta, and O. B. Akan,</span> <span class="venue">“Crowdsourcing-based mobile network tomography for xG wireless systems,” <em>IEEE ISCC</em>, Messina, Italy, 2016, pp. 346–351.<span class="award">Best Paper</span></span></li>
-      <li><span class="title">M. Özger and O. B. Akan,</span> <span class="venue">“Maximization of energy-efficiency under convergence constraint in wireless networked control systems,” <em>IEEE ICC</em>, London, UK, 2015, pp. 5973–5978.</span></li>
-      <li><span class="title">D. Kilinc, M. Özger, and O. B. Akan,</span> <span class="venue">“On the maximum coverage area of wireless networked control systems under stability and cost-efficiency constraints,” <em>IEEE GLOBECOM</em>, Atlanta, GA, USA, 2013, pp. 274–279.</span></li>
-      <li><span class="title">M. Özger and O. B. Akan,</span> <span class="venue">“Event-driven spectrum-aware clustering in cognitive radio sensor networks,” <em>IEEE INFOCOM</em>, Turin, Italy, 2013, pp. 1483–1491.</span></li>
-    </ol>
-  </section>
+    <section id="book-chapters" class="block pub-block">
+      <div class="container">
+        <h2>Peer-reviewed book chapters</h2>
+        <ol class="pubs">
+      <li id="B5"><span class="lbl">[B5]</span><div><div class="t">Internet of energy harvesting cognitive radios</div><div class="a">O. Cetinkaya, <strong>M. Özger</strong>, and O. B. Akan</div><div class="v">pp. 125–150, in <em>Towards Cognitive IoT Networks</em>, Springer Nature, 2019.</div></div></li>
+      <li id="B4"><span class="lbl">[B4]</span><div><div class="t">Energy harvesting cognitive radios in smart cities</div><div class="a"><strong>M. Özger</strong>, O. Cetinkaya, and O. B. Akan</div><div class="v">pp. 3–20, in <em>Transportation and Power Grid in Smart Cities: Communication Networks and Services</em>, John Wiley, 2018.</div></div></li>
+      <li id="B3"><span class="lbl">[B3]</span><div><div class="t">Vehicular social sensor networks</div><div class="a">K. Cepni, <strong>M. Özger</strong>, and O. B. Akan</div><div class="v">in <em>Vehicular Social Networks</em>, CRC Press, 2017.</div></div></li>
+      <li id="B2"><span class="lbl">[B2]</span><div><div class="t">Multimedia communication in cognitive radio sensor networks</div><div class="a"><strong>M. Özger</strong>, E. B. Pehlivanoglu, and O. B. Akan</div><div class="v">in <em>Wireless Multimedia Sensor Networks (WMSNs): Architectures, Protocols and Applications</em>, CRC Press, 2016.</div></div></li>
+      <li id="B1"><span class="lbl">[B1]</span><div><div class="t">Sensing coverage and connectivity in cognitive radio sensor networks</div><div class="a">E. B. Pehlivanoglu, <strong>M. Özger</strong>, and O. B. Akan</div><div class="v">in <em>Cognitive Radio Sensor Networks: Applications, Architectures and Challenges</em>, IGI Global, 2014.</div></div></li>
+        </ol>
+      </div>
+    </section>
 
-  <footer>
-    <span>© Mustafa Özger</span>
-    <a href="index.html">← Back to homepage</a>
+    <section id="conference-papers" class="block pub-block">
+      <div class="container">
+        <h2>Peer-reviewed conference papers</h2>
+        <ol class="pubs">
+      <li id="C44"><span class="lbl">[C44]</span><div><div class="t">Multi-connectivity for UAVs: a measurement study of integrating cellular, aerial mesh, and LEO satellite links</div><div class="a">A. Baltaci, I. A. Meer, <strong>M. Özger</strong>, C. Cavdar, and D. Schupke</div><div class="v"><em>EuCNC/6G Summit</em>, 2026, pp. 745–750.</div></div></li>
+      <li id="C43"><span class="lbl">[C43]</span><div><div class="t">A neuromorphic approach to LDPC decoding with spiking belief propagation</div><div class="a">L. Pelz, A. J. Awan, and <strong>M. Özger</strong></div><div class="v"><em>EuCNC/6G Summit</em>, 2026, pp. 74–79.</div></div></li>
+      <li id="C42"><span class="lbl">[C42]</span><div><div class="t">Energy saving for cell-free massive MIMO networks: a multi-agent deep reinforcement learning approach</div><div class="a">Q. Wang, K. Li, O. A. Topal, O. T. Demir, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>IEEE ICC</em>, 2026, pp. 1–6.</div></div></li>
+      <li id="C41"><span class="lbl">[C41]</span><div><div class="t">Incremental learning-based open-set classification of unknown UAVs via RF signal semantics</div><div class="a">J. Liu, I. A. Meer, C. Cavdar, and <strong>M. Özger</strong></div><div class="v"><em>IEEE ICC Workshops</em>, 2026, pp. 1–6.</div></div></li>
+      <li id="C40"><span class="lbl">[C40]</span><div><div class="t">In-orbit processing and Doppler-adaptive waveforms in O-RAN-enabled LEO networks: how much can we gain?</div><div class="a">S. S. S. G. Seeram, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>IEEE Asilomar</em>, 2025, pp. 1–5.</div></div></li>
+      <li id="C39"><span class="lbl">[C39]</span><div><div class="t">Explainable AI for UAV mobility management: a deep Q-network approach for handover minimization</div><div class="a">I. A. Meer, B. Hörmann, <strong>M. Özger</strong>, F. Geyer, A. Viseras, D. Schupke, and C. Cavdar</div><div class="v"><em>IEEE PIMRC</em>, 2025.</div></div></li>
+      <li id="C38"><span class="lbl">[C38]</span><div><div class="t">Enhancing URLLC availability in multi-connectivity scenarios using deep reinforcement learning</div><div class="a">S. T. Islam, M. Ganjalizadeh, H. S. Ghadikolaei, and <strong>M. Özger</strong></div><div class="v"><em>IEEE EuCNC</em>, 2025.</div></div></li>
+      <li id="C37"><span class="lbl">[C37]</span><div><div class="t">Risk-aware backup path allocation in O-RAN based integrated terrestrial and non-terrestrial networks</div><div class="a">A. Manzoor, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>IEEE DRCN</em>, 2025.</div></div></li>
+      <li id="C36"><span class="lbl">[C36]</span><div><div class="t">Hierarchical multi-agent DRL for soft handovers between edge clouds in Open RAN</div><div class="a">F. Giarre, I. A. Meer, M. Masoudi, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>IEEE ICMLCN</em>, 2025.</div></div></li>
+      <li id="C35"><span class="lbl">[C35]</span><div><div class="t">Blind detection of drones using OFDM-based Zadoff-Chu sequences with field tests</div><div class="a">F. Zhou, P. Wang, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>IEEE ICC</em>, 2025.</div></div></li>
+      <li id="C34"><span class="lbl">[C34]</span><div><div class="t">Handover delay minimization in non-terrestrial networks: impact of Open RAN functional splits</div><div class="a">S. S. S. G. Seeram, L. Feltrin, <strong>M. Özger</strong>, S. Zhang, and C. Cavdar</div><div class="v"><em>IEEE ASMS/SPSC</em>, Sitges, Spain, 2025, pp. 1–8.<span class="award">Best Paper</span></div></div></li>
+      <li id="C33"><span class="lbl">[C33]</span><div><div class="t">Optimizing UAV deployment for enhanced cellular network capacity: a joint optimization approach</div><div class="a">A. Manzoor, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>IEEE ICCSPA</em>, Istanbul, Türkiye, 2024, pp. 1–6.</div></div></li>
+      <li id="C32"><span class="lbl">[C32]</span><div><div class="t">Combined airspace and non-terrestrial 6G networks for advanced air mobility</div><div class="a">A. Manzoor, <strong>M. Özger</strong>, D. Schupke, and C. Cavdar</div><div class="v"><em>IEEE DRCN</em>, Montreal, QC, Canada, 2024, pp. 1–7.</div></div></li>
+      <li id="C31"><span class="lbl">[C31]</span><div><div class="t">Feasibility study of function splits in RAN architectures with LEO satellites</div><div class="a">S. S. S. G. Seeram, L. Feltrin, <strong>M. Özger</strong>, S. Zhang, and C. Cavdar</div><div class="v"><em>IEEE EuCNC &amp; 6G Summit</em>, Antwerp, Belgium, 2024, pp. 1–6.</div></div></li>
+      <li id="C30"><span class="lbl">[C30]</span><div><div class="t">Learning-based dynamic cluster reconfiguration for UAV mobility management with 3D beamforming</div><div class="a">I. A. Meer, K.-L. Besser, <strong>M. Özger</strong>, H. V. Poor, and C. Cavdar</div><div class="v"><em>IEEE ICMLCN</em>, Stockholm, Sweden, 2024, pp. 1–6.</div></div></li>
+      <li id="C29"><span class="lbl">[C29]</span><div><div class="t">Nash soft actor-critic LEO satellite handover management algorithm for flying vehicles</div><div class="a">J. Chen, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>IEEE ICMLCN</em>, Stockholm, Sweden, 2024, pp. 1–6.</div></div></li>
+      <li id="C28"><span class="lbl">[C28]</span><div><div class="t">D3QN-based trajectory and handover management for UAVs co-existing with terrestrial users</div><div class="a">Y. Deng, I. A. Meer, S. Zhang, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>IEEE WiOpt</em>, Singapore, 2023, pp. 1–8.</div></div></li>
+      <li id="C27"><span class="lbl">[C27]</span><div><div class="t">Aerial base stations: practical considerations for power consumption and service time</div><div class="a">S. S. S. G. Seeram, S. Zhang, <strong>M. Özger</strong>, A. Grabs, J. Holis, and C. Cavdar</div><div class="v"><em>IEEE GLOBECOM</em>, Kuala Lumpur, Malaysia, 2023, pp. 1–6.</div></div></li>
+      <li id="C26"><span class="lbl">[C26]</span><div><div class="t">Counterfactual and causal analysis for AI-based modulation and coding scheme selection</div><div class="a">K. Hao, J. M. Cortes, and <strong>M. Özger</strong></div><div class="v"><em>IEEE GLOBECOM Workshops</em>, Kuala Lumpur, Malaysia, 2023, pp. 1–6.</div></div></li>
+      <li id="C25"><span class="lbl">[C25]</span><div><div class="t">Reinforcement learning-based power allocation for UAVs with varying reliability requirements</div><div class="a">I. A. Meer, K.-L. Besser, <strong>M. Özger</strong>, H. V. Poor, and C. Cavdar</div><div class="v"><em>IEEE Asilomar</em>, Pacific Grove, CA, USA, 2023, pp. 724–728.</div></div></li>
+      <li id="C24"><span class="lbl">[C24]</span><div><div class="t">mmWave massive MIMO processing in demanding environments — an aircraft cabin deployment study</div><div class="a">S. Cheng, O. A. Topal, <strong>M. Özger</strong>, C. Cavdar, L. Liu, and O. Edfors</div><div class="v"><em>IEEE Asilomar</em>, Pacific Grove, CA, USA, 2023, pp. 1631–1635.</div></div></li>
+      <li id="C23"><span class="lbl">[C23]</span><div><div class="t">Dynamic spatial diversity via reinforcement learning for ultra-reliable low-latency communications</div><div class="a">G. N. Sharma, M. Ganjalizadeh, D. Patel, and <strong>M. Özger</strong></div><div class="v"><em>European Wireless</em>, Rome, Italy, 2023, pp. 284–289.</div></div></li>
+      <li id="C22"><span class="lbl">[C22]</span><div><div class="t">Coverage performance of UAV-powered sensors for energy-neutral networks with recharging stations</div><div class="a">O. Cetinkaya, <strong>M. Özger</strong>, and D. De Roure</div><div class="v"><em>IEEE ICC</em>, Rome, Italy, 2023, pp. 2902–2908.</div></div></li>
+      <li id="C21"><span class="lbl">[C21]</span><div><div class="t">A hardware-in-the-loop simulator for mmWave massive MIMO using PYNQ framework</div><div class="a">S. Cheng, O. A. Topal, <strong>M. Özger</strong>, C. Cavdar, L. Liu, and O. Edfors</div><div class="v"><em>IEEE MWSCAS</em>, Tempe, AZ, USA, 2023, pp. 698–702.</div></div></li>
+      <li id="C20"><span class="lbl">[C20]</span><div><div class="t">6G for connected sky: a vision for integrating terrestrial and non-terrestrial networks</div><div class="a"><strong>M. Özger</strong> et al.</div><div class="v"><em>EuCNC/6G Summit</em>, Gothenburg, Sweden, 2023, pp. 711–716.</div></div></li>
+      <li id="C19"><span class="lbl">[C19]</span><div><div class="t">Ultra-reliable low-latency communication for aerial vehicles via multi-connectivity</div><div class="a">F. Salehi, <strong>M. Özger</strong>, N. Neda, and C. Cavdar</div><div class="v"><em>EuCNC/6G Summit</em>, Grenoble, France, 2022, pp. 166–171.</div></div></li>
+      <li id="C18"><span class="lbl">[C18]</span><div><div class="t">AI-assisted network traffic prediction without warm-up periods</div><div class="a">A. Bolakhrif, <strong>M. Özger</strong>, D. Sandberg, and C. Cavdar</div><div class="v"><em>IEEE VTC-Spring</em>, Helsinki, Finland, 2022, pp. 1–6.</div></div></li>
+      <li id="C17"><span class="lbl">[C17]</span><div><div class="t">Low-latency MAC design for pairwise random networks</div><div class="a">I. A. Meer, W.-H. Lee, <strong>M. Özger</strong>, C. Cavdar, and K. W. Sung</div><div class="v"><em>IEEE VTC-Spring</em>, Helsinki, Finland, 2022, pp. 1–6.</div></div></li>
+      <li id="C16"><span class="lbl">[C16]</span><div><div class="t">mmWave communications for indoor dense spaces: ray-tracing based channel characterization and performance comparison</div><div class="a">O. A. Topal, <strong>M. Özger</strong>, D. Schupke, E. Björnson, and C. Cavdar</div><div class="v"><em>IEEE ICC</em>, Seoul, Korea, 2022, pp. 516–521.</div></div></li>
+      <li id="C15"><span class="lbl">[C15]</span><div><div class="t">Low-latency low-loss scalable throughput in 5G networks</div><div class="a">D. Brunello, I. Johansson S., <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>IEEE VTC-Spring</em>, Helsinki, Finland, 2021, pp. 1–7.</div></div></li>
+      <li id="C14"><span class="lbl">[C14]</span><div><div class="t">Wireless power transfer system design for low-rate in-cabin applications</div><div class="a">M. Tavana, <strong>M. Özger</strong>, A. Baltaci, B. Schleicher, J. Tepper, S. Duhovnikov, D. Schupke, and C. Cavdar</div><div class="v"><em>IEEE ICCE</em>, 2021, pp. 235–240.</div></div></li>
+      <li id="C13"><span class="lbl">[C13]</span><div><div class="t">Evaluation of RF wireless power transfer for low-power aircraft sensors</div><div class="a">J. Tepper, A. Baltaci, B. Schleicher, A. Drexler, S. Duhovnikov, M. Tavana, <strong>M. Özger</strong>, C. Cavdar, and D. Schupke</div><div class="v"><em>AIAA/IEEE DASC</em>, San Antonio, TX, USA, 2020, pp. 1–6.</div></div></li>
+      <li id="C12"><span class="lbl">[C12]</span><div><div class="t">Machine learning assisted handover and resource management for cellular connected drones</div><div class="a">A. Azari, F. Ghavimi, <strong>M. Özger</strong>, R. Jäntti, and C. Cavdar</div><div class="v"><em>IEEE VTC-Spring</em>, Antwerp, Belgium, 2020, pp. 1–7.</div></div></li>
+      <li id="C11"><span class="lbl">[C11]</span><div><div class="t">Quality of service aware traffic management for aircraft communications</div><div class="a">D. Tomic, S. Hofmann, <strong>M. Özger</strong>, D. Schupke, and C. Cavdar</div><div class="v"><em>IEEE VTC-Spring</em>, Antwerp, Belgium, 2020, pp. 1–6.</div></div></li>
+      <li id="C10"><span class="lbl">[C10]</span><div><div class="t">On the localization of unmanned aerial vehicles with cellular networks</div><div class="a">A. Meer, <strong>M. Özger</strong>, and C. Cavdar</div><div class="v"><em>IEEE WCNC</em>, Seoul, Korea, 2020, pp. 1–6.</div></div></li>
+      <li id="C9"><span class="lbl">[C9]</span><div><div class="t">Beyond visual line of sight piloting of UAVs using millimeter-wave cellular networks</div><div class="a">P. Wang, <strong>M. Özger</strong>, C. Cavdar, and M. Petrova</div><div class="v"><em>IEEE PIMRC</em>, Istanbul, Turkey, 2019, pp. 1–6.</div></div></li>
+      <li id="C8"><span class="lbl">[C8]</span><div><div class="t">Ground based sense and avoid system for air traffic management</div><div class="a">I. A. Meer, <strong>M. Özger</strong>, M. Lundmark, K. W. Sung, and C. Cavdar</div><div class="v"><em>IEEE PIMRC</em>, Istanbul, Turkey, 2019, pp. 1–6.</div></div></li>
+      <li id="C7"><span class="lbl">[C7]</span><div><div class="t">Combined optimal topology formation and rate allocation for aircraft-to-aircraft communications</div><div class="a">S. Hofmann, V. Megas, <strong>M. Özger</strong>, D. Schupke, F. H. P. Fitzek, and C. Cavdar</div><div class="v"><em>IEEE ICC</em>, Shanghai, China, 2019, pp. 1–6.</div></div></li>
+      <li id="C6"><span class="lbl">[C6]</span><div><div class="t">Towards beyond visual line of sight piloting of UAVs with ultra-reliable low-latency communication</div><div class="a"><strong>M. Özger</strong>, M. Vondra, and C. Cavdar</div><div class="v"><em>IEEE GLOBECOM</em>, Abu Dhabi, United Arab Emirates, 2018, pp. 1–6.</div></div></li>
+      <li id="C5"><span class="lbl">[C5]</span><div><div class="t">Harvesting-throughput trade-off for wireless-powered smart grid IoT applications: an experimental study</div><div class="a">E. B. Pehlivanoglu, <strong>M. Özger</strong>, O. Cetinkaya, and O. B. Akan</div><div class="v"><em>IEEE ICC</em>, Kansas City, MO, USA, 2018, pp. 1–6.</div></div></li>
+      <li id="C4"><span class="lbl">[C4]</span><div><div class="t">Crowdsourcing-based mobile network tomography for xG wireless systems</div><div class="a">E. Dinc, <strong>M. Özger</strong>, A. F. Ates, I. Delibalta, and O. B. Akan</div><div class="v"><em>IEEE ISCC</em>, Messina, Italy, 2016, pp. 346–351.<span class="award">Best Paper</span></div></div></li>
+      <li id="C3"><span class="lbl">[C3]</span><div><div class="t">Maximization of energy-efficiency under convergence constraint in wireless networked control systems</div><div class="a"><strong>M. Özger</strong> and O. B. Akan</div><div class="v"><em>IEEE ICC</em>, London, UK, 2015, pp. 5973–5978.</div></div></li>
+      <li id="C2"><span class="lbl">[C2]</span><div><div class="t">On the maximum coverage area of wireless networked control systems under stability and cost-efficiency constraints</div><div class="a">D. Kilinc, <strong>M. Özger</strong>, and O. B. Akan</div><div class="v"><em>IEEE GLOBECOM</em>, Atlanta, GA, USA, 2013, pp. 274–279.</div></div></li>
+      <li id="C1"><span class="lbl">[C1]</span><div><div class="t">Event-driven spectrum-aware clustering in cognitive radio sensor networks</div><div class="a"><strong>M. Özger</strong> and O. B. Akan</div><div class="v"><em>IEEE INFOCOM</em>, Turin, Italy, 2013, pp. 1483–1491.</div></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="preprints" class="block pub-block">
+      <div class="container">
+        <h2>Preprints</h2>
+        <ol class="pubs">
+      <li id="P1"><span class="lbl">[P1]</span><div><div class="t">JEPA for AI-native 6G: predictive representations and open challenges</div><div class="a">S. S. Hassan, I. A. Meer, A. Saifaldawla, Y. K. Tun, <strong>M. Özger</strong>, M. Alsenwi, N. V. Huynh, W.-H. Lee, C. Stefanovic, M. Sellathurai, H. Wymeersch, and T. Ratnarajah</div><div class="v"><a href="https://arxiv.org/abs/2607.09798" target="_blank" rel="noopener">arXiv:2607.09798</a>, 2026.</div></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© Mustafa Özger &middot; Last updated December 2026</span>
+      <span><a href="mailto:mozger@es.aau.dk">mozger@es.aau.dk</a> &middot; <a href="https://scholar.google.com/citations?hl=en&user=sfnbK9cAAAAJ" target="_blank" rel="noopener">Google Scholar</a> &middot; <a href="https://orcid.org/0000-0001-8517-7996" target="_blank" rel="noopener">ORCID</a></span>
+    </div>
   </footer>
 
-</main>
-
 <script>
-  const searchInput = document.getElementById('pubSearch');
-  const countEl = document.getElementById('pubCount');
-  const sections = [...document.querySelectorAll('main > section')];
-  const items = [...document.querySelectorAll('.pub-list li')];
-  items.forEach(li => li.setAttribute('data-raw', li.innerHTML));
-
-  function escapeRegExp(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
-  function highlight(html, q){
-    if(!q) return html;
-    return html.replace(/>([^<]+)</g, (m, text) => {
-      const re = new RegExp('('+escapeRegExp(q)+')','ig');
-      return '>' + text.replace(re,'<mark>$1</mark>') + '<';
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+    var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    function spy() {
+      var y = window.scrollY + 120, cur = null;
+      secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+      links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+    }
+    if (links.length) { spy(); window.addEventListener('scroll', spy, { passive: true }); }
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) { }
     });
-  }
-  function filter(){
-    const q = searchInput.value.trim().toLowerCase();
-    let visible = 0;
-    items.forEach(li => {
-      const raw = li.getAttribute('data-raw');
-      const match = !q || raw.toLowerCase().includes(q);
-      li.style.display = match ? '' : 'none';
-      li.innerHTML = highlight(raw, q);
-      if(match) visible++;
+  })();
+</script>
+<script>
+  (function () {
+    var input = document.getElementById('pubSearch'), countEl = document.getElementById('pubCount');
+    var sections = [].slice.call(document.querySelectorAll('.pub-block'));
+    var items = [].slice.call(document.querySelectorAll('.pubs li'));
+    var chips = [].slice.call(document.querySelectorAll('.chip'));
+    var filter = 'all';
+    items.forEach(function (li) { li.setAttribute('data-raw', li.innerHTML); });
+    function esc(q) { return q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function hl(html, q) {
+      if (!q) return html;
+      var re = new RegExp('(' + esc(q) + ')', 'ig');
+      return html.replace(/>([^<]+)</g, function (m, t) { return '>' + t.replace(re, '<mark>$1</mark>') + '<'; });
+    }
+    function run() {
+      var q = input.value.trim(), ql = q.toLowerCase(), vis = 0;
+      sections.forEach(function (sec) {
+        var on = filter === 'all' || filter === sec.id, any = false;
+        [].forEach.call(sec.querySelectorAll('.pubs li'), function (li) {
+          var raw = li.getAttribute('data-raw');
+          li.innerHTML = hl(raw, q);
+          var ok = on && (!q || li.textContent.toLowerCase().indexOf(ql) >= 0);
+          li.style.display = ok ? '' : 'none';
+          if (ok) { vis++; any = true; }
+        });
+        sec.style.display = any ? '' : 'none';
+      });
+      countEl.textContent = (q || filter !== 'all') ? vis + ' shown' : '';
+    }
+    input.addEventListener('input', run);
+    chips.forEach(function (ch) {
+      ch.addEventListener('click', function () {
+        filter = ch.getAttribute('data-f');
+        chips.forEach(function (x) { x.classList.toggle('active', x === ch); });
+        run();
+      });
     });
-    sections.forEach(sec => {
-      const any = [...sec.querySelectorAll('.pub-list li')].some(li => li.style.display !== 'none');
-      sec.style.display = any ? '' : 'none';
-    });
-    countEl.textContent = q ? (visible + ' match' + (visible===1?'':'es')) : '';
-  }
-  searchInput.addEventListener('input', filter);
-
-  const toggle = document.getElementById('themeToggle');
-  toggle.addEventListener('click', () => {
-    const cur = document.documentElement.getAttribute('data-theme') || 'light';
-    const next = cur === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try{ localStorage.setItem('theme', next); }catch(e){}
-  });
+  })();
 </script>
 </body>
+
 </html>
